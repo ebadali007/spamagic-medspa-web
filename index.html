@@ -26,6 +26,38 @@
     .reveal { opacity: 0; transform: translateY(24px); transition: all 0.7s ease; }
     .reveal.is-visible { opacity: 1; transform: translateY(0); }
   </style>
+  <style id="motion-director-styles">
+    /* Motion Director Layer — Milan Aesthetics */
+    html.lenis, html.lenis body { height: auto; }
+    .lenis.lenis-smooth { scroll-behavior: auto !important; }
+    #md-progress {
+      position: fixed; top: 0; left: 0; width: 100%; height: 3px;
+      background: #efa697; transform: scaleX(0); transform-origin: 0 50%;
+      z-index: 9999; pointer-events: none; will-change: transform;
+      box-shadow: 0 0 10px rgba(239, 166, 151, 0.45);
+    }
+    .md-cursor { display: none; }
+    @media (hover: hover) and (pointer: fine) {
+      .md-cursor {
+        display: block; position: fixed; top: 0; left: 0;
+        width: 28px; height: 28px; margin-left: -14px; margin-top: -14px;
+        border-radius: 9999px; border: 1.5px solid rgba(239, 166, 151, 0.65);
+        background: rgba(239, 166, 151, 0.06);
+        pointer-events: none; z-index: 9998; opacity: 0;
+        transition: opacity 0.25s ease, width 0.25s ease, height 0.25s ease, margin 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+        will-change: transform;
+      }
+      .md-cursor.is-active { opacity: 1; }
+      .md-cursor.is-hovering {
+        width: 44px; height: 44px; margin-left: -22px; margin-top: -22px;
+        border-color: #efa697; background: rgba(239, 166, 151, 0.14);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+      .md-cursor { display: none !important; }
+    }
+  </style>
 </head>
 <body class="antialiased">
 
@@ -263,5 +295,10 @@
     document.querySelectorAll('.reveal').forEach((el) => revObs.observe(el));
   </script>
 
+  <!-- Motion Director: GSAP + ScrollTrigger + Lenis -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="./motion-director.js" defer></script>
 </body>
 </html>
